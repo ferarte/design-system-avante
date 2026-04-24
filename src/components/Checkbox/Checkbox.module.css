@@ -1,0 +1,83 @@
+.wrapper {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.wrapper.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  min-width: 16px;
+  border-radius: var(--radius-xs, 3px);
+  border: 1.5px solid var(--color-neutral-300, #95A7B5);
+  background: var(--color-neutral-50, #EDF2F7);
+  color: transparent;
+  transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.box.hasError {
+  border-color: var(--color-error-base, #F9755A);
+}
+
+.input:checked + .box {
+  background: var(--color-primary-500, #1D50DC);
+  border-color: var(--color-primary-500, #1D50DC);
+  color: #fff;
+}
+
+.input:focus-visible + .box {
+  outline: 2px solid var(--color-primary-500, #1D50DC);
+  outline-offset: 2px;
+}
+
+.checkmark {
+  width: 10px;
+  height: 8px;
+}
+
+.labelText {
+  font-family: var(--font-text, sans-serif);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--color-neutral-700, #282E3F);
+}
+
+.error {
+  font-family: var(--font-text, sans-serif);
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--color-error-base, #F9755A);
+  margin-left: 24px;
+}
+
+.hint {
+  font-family: var(--font-text, sans-serif);
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--color-neutral-300, #95A7B5);
+  margin-left: 24px;
+}

@@ -1,0 +1,93 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  width: 100%;
+}
+
+.label {
+  font-family: var(--font-display);
+  font-size: var(--text-xs);      /* 12px — valor Figma */
+  font-weight: 500;               /* 500w — valor Figma */
+  color: var(--color-neutral-700);
+  line-height: 1.4;
+}
+
+.inputWrapper {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid var(--color-neutral-300); /* stroke=#95A7B5 — Figma */
+  border-radius: var(--radius-sm);              /* 5px — Figma */
+  background-color: var(--color-neutral-0);
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+  height: 36px;                                 /* height padrão Figma */
+  padding: 0 var(--space-3);                    /* px=12px — Figma */
+  gap: 0.5rem;
+}
+
+.sm {
+  height: 30px;
+  padding: 0 var(--space-2);
+}
+
+.inputWrapper:focus-within {
+  border-color: var(--color-primary-500);
+  box-shadow: 0 0 0 3px rgba(44, 110, 255, 0.18);
+}
+
+.hasError {
+  border-color: var(--color-error-base);
+}
+.hasError:focus-within {
+  box-shadow: 0 0 0 3px rgba(249, 117, 90, 0.18);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: var(--font-display);
+  font-size: var(--text-xs);      /* 12px — Figma */
+  font-weight: 500;
+  color: var(--color-neutral-700);
+  line-height: 1;
+}
+
+.input::placeholder {
+  color: var(--color-neutral-300);  /* #95A7B5 — Figma */
+  font-weight: 300;                 /* 300w — Figma */
+}
+
+.input:disabled {
+  cursor: not-allowed;
+}
+
+.inputWrapper:has(.input:disabled) {
+  background-color: var(--color-neutral-50);
+  opacity: 0.65;
+}
+
+.prefix,
+.suffix {
+  display: flex;
+  align-items: center;
+  color: var(--color-neutral-300);
+  font-size: var(--text-xs);
+  flex-shrink: 0;
+}
+
+.hint {
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  color: var(--color-neutral-300);
+  line-height: 1.4;
+}
+
+.error {
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  color: var(--color-error-base);
+  line-height: 1.4;
+}

@@ -1,0 +1,44 @@
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+import dts from 'vite-plugin-dts'
+import { resolve } from 'path'
+
+export default defineConfig({
+  plugins: [
+    react(),
+    dts({
+      include: ['src'],
+      exclude: [
+        'src/**/*.stories.*',
+        'src/App.tsx',
+        'src/main.tsx',
+        'src/stories/**',
+      ],
+      tsconfigPath: './tsconfig.lib.json',
+    }),
+  ],
+  build: {
+    lib: {
+      entry: resolve(__dirname, 'src/index.ts'),
+      name: 'AvanteDS',
+      formats: ['es', 'umd'],
+      fileName: (format) => `avante-ds.${format === 'es' ? 'js' : 'umd.cjs'}`,
+    },
+    rollupOptions: {
+      external: ['react', 'react-dom', 'react/jsx-runtime'],
+      output: {
+        globals: {
+          react: 'React',
+          'react-dom': 'ReactDOM',
+          'react/jsx-runtime': 'ReactJSRuntime',
+        },
+        assetFileNames: 'avante-ds.[ext]',
+      },
+    },
+    cssCodeSplit: false,
+    sourcemap: true,
+  },
+  resolve: {
+    alias: { '@': resolve(__dirname, 'src') },
+  },
+})

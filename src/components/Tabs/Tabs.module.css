@@ -1,0 +1,49 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tabList {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 32px;
+  border-radius: 30px;
+  border: none;
+  background: var(--color-neutral-100, #E5E8EC);
+  font-family: var(--font-text, sans-serif);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-neutral-300, #95A7B5);
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.tab:hover:not(:disabled) {
+  background: var(--color-primary-50, #EEF3FC);
+  color: var(--color-primary-500, #1D50DC);
+}
+
+.tab.active {
+  background: var(--color-primary-600, #226EE0);
+  color: #fff;
+  font-weight: 600;
+}
+
+.tab:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.panel {
+  padding: 4px 0;
+}

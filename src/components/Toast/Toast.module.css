@@ -1,0 +1,102 @@
+.container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 1100;
+  pointer-events: none;
+}
+
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm, 5px);
+  background: var(--color-neutral-0, #fff);
+  box-shadow: 0 4px 16px rgba(40, 46, 63, 0.12);
+  max-width: 380px;
+  min-width: 280px;
+  z-index: 1100;
+  pointer-events: all;
+  border-left: 3px solid transparent;
+}
+
+.toast.info {
+  border-left-color: var(--color-primary-500, #1D50DC);
+}
+
+.toast.success {
+  border-left-color: var(--color-success-base, #3ECF8E);
+}
+
+.toast.warning {
+  border-left-color: var(--color-warning-base, #F4C641);
+}
+
+.toast.error {
+  border-left-color: var(--color-error-base, #F9755A);
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.info .icon { color: var(--color-primary-500, #1D50DC); }
+.success .icon { color: var(--color-primary-500, #1D50DC); }
+.warning .icon { color: var(--color-warning-dark, #B8900A); }
+.error .icon { color: var(--color-error-base, #F9755A); }
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+
+.title {
+  font-family: var(--font-text, sans-serif);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-neutral-700, #282E3F);
+  line-height: 1.4;
+}
+
+.description {
+  font-family: var(--font-text, sans-serif);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-neutral-700, #282E3F);
+  line-height: 1.4;
+}
+
+.action {
+  margin-top: 8px;
+}
+
+.close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--color-neutral-300, #95A7B5);
+  flex-shrink: 0;
+  border-radius: var(--radius-xs, 3px);
+  transition: color 120ms ease;
+}
+
+.close:hover {
+  color: var(--color-neutral-700, #282E3F);
+}

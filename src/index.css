@@ -1,0 +1,255 @@
+/* ─── Neue Haas Grotesk Display Pro ──────────────────────────── */
+@font-face {
+  font-family: 'NHaasGroteskDS';
+  src: url('/fonts/NHaasGrotesk/NHaasGroteskDSPro-15UltTh.otf') format('opentype');
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'NHaasGroteskDS';
+  src: url('/fonts/NHaasGrotesk/NHaasGroteskDSPro-16UltThIt.otf') format('opentype');
+  font-weight: 100;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'NHaasGroteskDS';
+  src: url('/fonts/NHaasGrotesk/NHaasGroteskDSPro-25Th.otf') format('opentype');
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'NHaasGroteskDS';
+  src: url('/fonts/NHaasGrotesk/NHaasGroteskDSPro-26ThIt.otf') format('opentype');
+  font-weight: 200;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'NHaasGroteskDS';
+  src: url('/fonts/NHaasGrotesk/NHaasGroteskDSPro-35XLt.otf') format('opentype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'NHaasGroteskDS';
+  src: url('/fonts/NHaasGrotesk/NHaasGroteskDSPro-36XLtIt.otf') format('opentype');
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'NHaasGroteskDS';
+  src: url('/fonts/NHaasGrotesk/NHaasGroteskDSPro-45Lt.otf') format('opentype');
+  font-weight: 350;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'NHaasGroteskDS';
+  src: url('/fonts/NHaasGrotesk/NHaasGroteskDSPro-46LtIt.otf') format('opentype');
+  font-weight: 350;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'NHaasGroteskDS';
+  src: url('/fonts/NHaasGrotesk/NHaasGroteskDSPro-55Rg.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'NHaasGroteskDS';
+  src: url('/fonts/NHaasGrotesk/NHaasGroteskDSPro-56It.otf') format('opentype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'NHaasGroteskDS';
+  src: url('/fonts/NHaasGrotesk/NHaasGroteskDSPro-65Md.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'NHaasGroteskDS';
+  src: url('/fonts/NHaasGrotesk/NHaasGroteskDSPro-66MdIt.otf') format('opentype');
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'NHaasGroteskDS';
+  src: url('/fonts/NHaasGrotesk/NHaasGroteskDSPro-75Bd.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'NHaasGroteskDS';
+  src: url('/fonts/NHaasGrotesk/NHaasGroteskDSPro-76BdIt.otf') format('opentype');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'NHaasGroteskDS';
+  src: url('/fonts/NHaasGrotesk/NHaasGroteskDSPro-95Blk.otf') format('opentype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'NHaasGroteskDS';
+  src: url('/fonts/NHaasGrotesk/NHaasGroteskDSPro-96BlkIt.otf') format('opentype');
+  font-weight: 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ─── Neue Haas Grotesk Text Pro ─────────────────────────────── */
+@font-face {
+  font-family: 'NHaasGroteskTX';
+  src: url('/fonts/NHaasGrotesk/NHaasGroteskTXPro-65Md.otf') format('opentype'),
+       url('/fonts/NHaasGrotesk/NHaasGroteskTXPro-65Md.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'NHaasGroteskTX';
+  src: url('/fonts/NHaasGrotesk/NHaasGroteskTXPro-66MdIt.otf') format('opentype');
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'NHaasGroteskTX';
+  src: url('/fonts/NHaasGrotesk/NHaasGroteskTXPro-75Bd.otf') format('opentype'),
+       url('/fonts/NHaasGrotesk/NHaasGroteskTXPro-75Bd.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'NHaasGroteskTX';
+  src: url('/fonts/NHaasGrotesk/NHaasGroteskTXPro-76BdIt.otf') format('opentype');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'NHaasGroteskTX';
+  src: url('/fonts/NHaasGrotesk/NHaasGroteskTXPro-56It.otf') format('opentype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ─── CSS Custom Properties ───────────────────────────────────── */
+:root {
+  /* ── Cores Primárias (extraídas do Figma) ── */
+  --color-primary-50:  #EAF0FB;
+  --color-primary-100: #D5E1F7;
+  --color-primary-200: #ABBEF0;
+  --color-primary-300: #809AE8;
+  --color-primary-400: #4F72E2;
+  --color-primary-500: #1D50DC;  /* Avante Blue — cor principal */
+  --color-primary-600: #1844C4;  /* Hover / Active */
+  --color-primary-700: #1337A0;
+  --color-primary-800: #0E2A7C;
+  --color-primary-900: #091D58;
+
+  /* ── Neutras (extraídas do Figma) ── */
+  --color-neutral-0:   #FFFFFF;  /* Surface — cards, header, sidebar */
+  --color-neutral-50:  #EDF2F7;  /* Background — app bg, inputs */
+  --color-neutral-100: #DCE6F1;  /* Seleção de texto, hover leve */
+  --color-neutral-200: #C5D4E5;
+  --color-neutral-300: #95A7B5;  /* Placeholder, ícones inativos, bordas */
+  --color-neutral-400: #6B8091;
+  --color-neutral-500: #4A5E6E;
+  --color-neutral-600: #35434F;
+  --color-neutral-700: #282E3F;  /* Texto principal, headings */
+  --color-neutral-800: #1E2330;
+  --color-neutral-900: #131820;
+
+  /* ── Status (extraídas do Figma) ── */
+  --color-success-light: #74E4A2;
+  --color-success-base:  #3ECF8E;
+  --color-success-dark:  #1E8A5A;
+
+  --color-warning-light: #FDD76A;
+  --color-warning-base:  #F4C641;
+  --color-warning-dark:  #B8900A;
+
+  --color-error-light: #FBBDAD;
+  --color-error-base:  #F9755A;
+  --color-error-dark:  #C43B20;
+
+  --color-info-light: #D6E4FF;
+  --color-info-base:  #2C6EFF;
+  --color-info-dark:  #1244A0;
+
+  /* ── Tipografia ── */
+  --font-display: 'NHaasGroteskDS', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-text:    'NHaasGroteskTX', 'NHaasGroteskDS', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono:    'JetBrains Mono', 'Fira Code', monospace;
+
+  --text-xs:   0.75rem;   /* 12px — labels, captions */
+  --text-sm:   0.875rem;  /* 14px — body padrão */
+  --text-md:   1rem;      /* 16px */
+  --text-lg:   1.125rem;  /* 18px */
+  --text-xl:   1.25rem;   /* 20px — headings SM */
+  --text-2xl:  1.5rem;    /* 24px */
+  --text-3xl:  1.875rem;  /* 30px */
+  --text-4xl:  2.25rem;   /* 36px */
+  --text-5xl:  3rem;      /* 48px */
+
+  /* ── Border Radius (do Figma) ── */
+  --radius-xs:   3px;      /* badges/status */
+  --radius-sm:   5px;      /* botões, inputs ← valor Figma */
+  --radius-md:   8px;      /* grupos de campos */
+  --radius-lg:   12px;
+  --radius-xl:   16px;     /* active indicator sidebar */
+  --radius-full: 9999px;
+
+  /* ── Espaçamento (do Figma) ── */
+  --space-1:  0.25rem;   /* 4px */
+  --space-2:  0.5rem;    /* 8px */
+  --space-3:  0.75rem;   /* 12px — padding horizontal input */
+  --space-4:  1rem;      /* 16px — padding horizontal botão */
+  --space-5:  1.25rem;   /* 20px */
+  --space-6:  1.5rem;    /* 24px — padding card */
+  --space-7:  1.625rem;  /* 26px — padding card content */
+  --space-8:  2rem;      /* 32px — padding seções */
+  --space-10: 2.5rem;    /* 40px */
+  --space-12: 3rem;      /* 48px */
+  --space-16: 4rem;      /* 64px */
+
+  /* ── Sombras ── */
+  --shadow-sm: 0 1px 3px 0 rgba(40,46,63,0.08), 0 1px 2px -1px rgba(40,46,63,0.06);
+  --shadow-md: 0 4px 8px -2px rgba(40,46,63,0.10), 0 2px 4px -2px rgba(40,46,63,0.06);
+  --shadow-lg: 0 12px 24px -4px rgba(40,46,63,0.12), 0 4px 8px -2px rgba(40,46,63,0.06);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-neutral-700);
+  background-color: var(--color-neutral-50);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
