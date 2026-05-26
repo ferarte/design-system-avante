@@ -24,23 +24,6 @@
   min-width: 280px;
   z-index: 1100;
   pointer-events: all;
-  border-left: 3px solid transparent;
-}
-
-.toast.info {
-  border-left-color: var(--color-primary-500, #1D50DC);
-}
-
-.toast.success {
-  border-left-color: var(--color-success-base, #3ECF8E);
-}
-
-.toast.warning {
-  border-left-color: var(--color-warning-base, #F4C641);
-}
-
-.toast.error {
-  border-left-color: var(--color-error-base, #F9755A);
 }
 
 .icon {

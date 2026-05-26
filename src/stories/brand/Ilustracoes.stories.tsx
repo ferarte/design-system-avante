@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react'
+import { useViewport, pagePad } from '../_utils/useViewport'
 
 const meta: Meta = {
   title: 'Guia de Marca/Ilustrações',
@@ -17,6 +18,13 @@ const PRODUTOS = [
     textColor: '#fff',
     file: '/ilustracao-avante-web.svg',
     desc: 'ERP completo para gestão empresarial',
+  },
+  {
+    name: 'Avante Agenda',
+    color: '#1B1B1C',
+    textColor: '#fff',
+    file: '/ilustracao-avante-agenda.svg',
+    desc: 'Agendamento de serviços e compromissos',
   },
   {
     name: 'Avante Agro',
@@ -41,21 +49,32 @@ const PRODUTOS = [
   },
   {
     name: 'Avante Pet',
-    color: '#865DFB',
-    textColor: '#fff',
+    color: '#FFD45C',
+    textColor: '#282e3f',
     file: '/ilustracao-avante-pet.svg',
     desc: 'Gestão para pet shops e clínicas veterinárias',
   },
   {
-    name: 'Avante Agenda',
-    color: '#1B1B1C',
+    name: 'Avante Salões',
+    color: '#FF7896',
     textColor: '#fff',
-    file: '/ilustracao-avante-agenda.svg',
-    desc: 'Agendamentos e gestão de serviços',
+    file: '/ilustracao-avante-saloes.svg',
+    desc: 'Gestão para salões de beleza e estética',
+    cardMaxWidth: 240,
+    detailMaxWidth: 340,
+  },
+  {
+    name: 'Avante Shop',
+    color: '#865DFB',
+    textColor: '#fff',
+    file: '/ilustracao-avante-shop.svg',
+    desc: 'E-commerce e loja virtual',
+    cardMaxWidth: 240,
+    detailMaxWidth: 340,
   },
 ]
 
-function IlustracaoCard({ name, color, textColor, file, desc }: typeof PRODUTOS[0]) {
+function IlustracaoCard({ name, color, file, desc, cardMaxWidth }: typeof PRODUTOS[0] & { cardMaxWidth?: number }) {
   return (
     <div style={{
       borderRadius: 16,
@@ -76,19 +95,12 @@ function IlustracaoCard({ name, color, textColor, file, desc }: typeof PRODUTOS[
         position: 'relative',
         overflow: 'hidden',
       }}>
-        {/* Subtle circle decoration */}
-        <div style={{
-          position: 'absolute', top: -40, right: -40,
-          width: 160, height: 160, borderRadius: '50%',
-          border: '36px solid rgba(255,255,255,0.08)',
-          pointerEvents: 'none',
-        }} />
         <img
           src={file}
           alt={name}
           style={{
             width: '100%',
-            maxWidth: 340,
+            maxWidth: cardMaxWidth ?? 340,
             display: 'block',
             filter: 'drop-shadow(0 8px 24px rgba(0,0,0,0.18))',
           }}
@@ -122,12 +134,13 @@ function IlustracaoCard({ name, color, textColor, file, desc }: typeof PRODUTOS[
 }
 
 function IlustracoesPage() {
+  const v = useViewport()
   return (
-    <div style={{ minHeight: '100vh', background: '#f4f7f9', fontFamily: FONT, padding: '48px 40px' }}>
+    <div style={{ minHeight: '100vh', background: '#f4f7f9', fontFamily: FONT, padding: pagePad(v) }}>
       {/* Header */}
       <div style={{ marginBottom: 40, maxWidth: 680 }}>
         <h1 style={{
-          fontFamily: FONT, fontSize: 32, fontWeight: 700,
+          fontFamily: FONT, fontSize: v.isSmallMobile ? 24 : v.isMobile ? 26 : 32, fontWeight: 700,
           color: '#282e3f', margin: '0 0 12px',
         }}>
           Ilustrações dos Produtos
@@ -143,16 +156,23 @@ function IlustracoesPage() {
 
       {/* Usage guidelines */}
       <div style={{
-        background: '#fff',
-        borderRadius: 12,
-        padding: '20px 24px',
+        background: '#EDF2F7',
+        borderRadius: 8,
+        padding: '16px 20px',
         marginBottom: 40,
-        borderLeft: '4px solid #1D50DC',
-        boxShadow: '0 1px 4px rgba(0,0,0,0.07)',
+        display: 'flex',
+        gap: 10,
+        alignItems: 'flex-start',
       }}>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style={{ marginTop: 3, flexShrink: 0 }}>
+          <circle cx="8" cy="8" r="7" stroke="#1D50DC" strokeWidth="1.5"/>
+          <path d="M8 7v5" stroke="#1D50DC" strokeWidth="1.5" strokeLinecap="round"/>
+          <circle cx="8" cy="4.5" r=".75" fill="#1D50DC"/>
+        </svg>
+        <div>
         <p style={{
           fontFamily: FONT, fontSize: 13, fontWeight: 600,
-          color: '#1D50DC', margin: '0 0 6px',
+          color: '#282E3F', margin: '0 0 6px',
         }}>
           Diretrizes de uso
         </p>
@@ -168,6 +188,7 @@ function IlustracoesPage() {
             </li>
           ))}
         </ul>
+        </div>
       </div>
 
       {/* Grid */}
@@ -193,28 +214,15 @@ function IlustracoesPage() {
           <div key={p.name} style={{
             background: p.color,
             borderRadius: 20,
-            padding: '56px 48px',
+            padding: v.isMobile ? '32px 24px' : '56px 48px',
             display: 'flex',
-            alignItems: 'center',
-            gap: 56,
+            flexDirection: v.isMobile ? 'column' : 'row',
+            alignItems: v.isMobile ? 'flex-start' : 'center',
+            gap: v.isMobile ? 24 : 56,
             overflow: 'hidden',
             position: 'relative',
             boxShadow: '0 8px 32px rgba(0,0,0,0.12)',
           }}>
-            {/* Circle decoration */}
-            <div style={{
-              position: 'absolute', top: -60, right: -60,
-              width: 300, height: 300, borderRadius: '50%',
-              border: '70px solid rgba(255,255,255,0.07)',
-              pointerEvents: 'none',
-            }} />
-            <div style={{
-              position: 'absolute', bottom: -40, left: 200,
-              width: 200, height: 200, borderRadius: '50%',
-              border: '50px solid rgba(255,255,255,0.05)',
-              pointerEvents: 'none',
-            }} />
-
             {/* Text */}
             <div style={{ flexShrink: 0, maxWidth: 240, position: 'relative', zIndex: 1 }}>
               <div style={{
@@ -240,13 +248,13 @@ function IlustracoesPage() {
             </div>
 
             {/* Illustration */}
-            <div style={{ flex: 1, display: 'flex', justifyContent: 'flex-end', position: 'relative', zIndex: 1 }}>
+            <div style={{ flex: 1, display: 'flex', justifyContent: v.isMobile ? 'center' : 'flex-end', position: 'relative', zIndex: 1, width: '100%' }}>
               <img
                 src={p.file}
                 alt={p.name}
                 style={{
                   width: '100%',
-                  maxWidth: 480,
+                  maxWidth: p.detailMaxWidth ?? 480,
                   filter: 'drop-shadow(0 16px 40px rgba(0,0,0,0.22))',
                   borderRadius: 10,
                 }}

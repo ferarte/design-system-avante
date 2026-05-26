@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react'
+import { useViewport, cols, pagePad } from '../_utils/useViewport'
 
 const meta: Meta = {
   title: 'Guia de Marca/Tipografia',
@@ -42,10 +43,11 @@ const scales = [
 ]
 
 function TypoPage() {
+  const v = useViewport()
   return (
-    <div style={{ padding: '48px 64px', maxWidth: 960, margin: '0 auto' }}>
-      <div style={{ marginBottom: 56 }}>
-        <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 36, fontWeight: 700, color: '#282E3F', lineHeight: 1.15, margin: '0 0 12px' }}>
+    <div style={{ padding: pagePad(v), maxWidth: 960, margin: '0 auto' }}>
+      <div style={{ marginBottom: v.isMobile ? 36 : 56 }}>
+        <h1 style={{ fontFamily: 'var(--font-display)', fontSize: v.isSmallMobile ? 24 : v.isMobile ? 28 : 36, fontWeight: 700, color: '#282E3F', lineHeight: 1.15, margin: '0 0 12px' }}>
           Tipografia
         </h1>
         <p style={{ fontFamily: 'var(--font-text)', fontSize: 15, color: '#95A7B5', maxWidth: 540, lineHeight: 1.6, margin: 0 }}>
@@ -55,7 +57,7 @@ function TypoPage() {
       </div>
 
       <Section title="Família tipográfica" subtitle="Neue Haas Grotesk — Display Pro e Text Pro">
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24, marginBottom: 24 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: cols(v, 2), gap: 24, marginBottom: 24 }}>
           {/* Display */}
           <div style={{ background: '#fff', border: '1.5px solid #EDF2F7', borderRadius: 8, padding: '28px 28px' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 20 }}>
@@ -119,27 +121,30 @@ function TypoPage() {
               key={weight}
               style={{
                 display: 'flex',
-                alignItems: 'center',
-                padding: '16px 20px',
+                flexDirection: v.isSmallMobile ? 'column' : 'row',
+                alignItems: v.isSmallMobile ? 'flex-start' : 'center',
+                padding: v.isMobile ? '14px 16px' : '16px 20px',
                 borderRadius: 8,
                 background: recommended ? '#EEF3FC' : '#fff',
                 border: `1.5px solid ${recommended ? '#1D50DC22' : '#EDF2F7'}`,
-                gap: 20,
+                gap: v.isMobile ? 12 : 20,
               }}
             >
               <span style={{ fontFamily: 'var(--font-display)', fontSize: 28, fontWeight: weight, color: '#282E3F', lineHeight: 1, minWidth: 40 }}>
                 Aa
               </span>
-              <div style={{ flex: 1 }}>
+              <div style={{ flex: 1, display: 'flex', flexDirection: v.isMobile ? 'column' : 'row', gap: v.isMobile ? 2 : 12 }}>
                 <span style={{ fontFamily: 'var(--font-display)', fontSize: 16, fontWeight: weight, color: '#282E3F' }}>
                   {label}
                 </span>
-                <span style={{ fontFamily: 'var(--font-text)', fontSize: 14, fontWeight: weight, color: '#4A5E6E', marginLeft: 12 }}>
-                  O produto ideal para o seu negócio.
-                </span>
+                {!v.isMobile && (
+                  <span style={{ fontFamily: 'var(--font-text)', fontSize: 14, fontWeight: weight, color: '#4A5E6E' }}>
+                    O produto ideal para o seu negócio.
+                  </span>
+                )}
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <span style={{ fontFamily: 'monospace', fontSize: 11, color: '#95A7B5' }}>font-weight: {weight}</span>
+                <span style={{ fontFamily: 'monospace', fontSize: 11, color: '#95A7B5' }}>{weight}</span>
                 {recommended && (
                   <span style={{
                     fontFamily: 'var(--font-text)', fontSize: 10, fontWeight: 600,
@@ -162,18 +167,26 @@ function TypoPage() {
               key={label}
               style={{
                 display: 'grid',
-                gridTemplateColumns: '180px 60px 60px 1fr',
-                alignItems: 'center',
-                gap: 16,
-                padding: '16px 20px',
+                gridTemplateColumns: v.isMobile ? '1fr' : '180px 60px 60px 1fr',
+                alignItems: v.isMobile ? 'flex-start' : 'center',
+                gap: v.isMobile ? 6 : 16,
+                padding: v.isMobile ? '14px 16px' : '16px 20px',
                 borderBottom: i < scales.length - 1 ? '1px solid #EDF2F7' : 'none',
                 background: '#fff',
               }}
             >
-              <span style={{ fontFamily: 'var(--font-text)', fontSize: 11, color: '#95A7B5', fontWeight: 500 }}>{label}</span>
-              <span style={{ fontFamily: 'monospace', fontSize: 11, color: '#C5D4E5' }}>{size}px</span>
-              <span style={{ fontFamily: 'monospace', fontSize: 11, color: '#C5D4E5' }}>{weight}</span>
-              <span style={{ fontFamily: 'var(--font-display)', fontSize: size > 24 ? size * 0.6 : size, fontWeight: weight, color: '#282E3F', lineHeight: 1.3 }}>
+              <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
+                <span style={{ fontFamily: 'var(--font-text)', fontSize: 11, color: '#95A7B5', fontWeight: 500 }}>{label}</span>
+                {v.isMobile && (
+                  <>
+                    <span style={{ fontFamily: 'monospace', fontSize: 11, color: '#C5D4E5' }}>{size}px</span>
+                    <span style={{ fontFamily: 'monospace', fontSize: 11, color: '#C5D4E5' }}>{weight}</span>
+                  </>
+                )}
+              </div>
+              {!v.isMobile && <span style={{ fontFamily: 'monospace', fontSize: 11, color: '#C5D4E5' }}>{size}px</span>}
+              {!v.isMobile && <span style={{ fontFamily: 'monospace', fontSize: 11, color: '#C5D4E5' }}>{weight}</span>}
+              <span style={{ fontFamily: 'var(--font-display)', fontSize: v.isMobile ? Math.min(size, 22) : (size > 24 ? size * 0.6 : size), fontWeight: weight, color: '#282E3F', lineHeight: 1.3 }}>
                 {sample}
               </span>
             </div>
@@ -182,7 +195,7 @@ function TypoPage() {
       </Section>
 
       <Section title="Alinhamento e layout" subtitle="Diretrizes de composição tipográfica.">
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: cols(v, 2), gap: 24 }}>
           {/* Exemplo recomendado */}
           <div>
             <div style={{ border: '1.5px solid #EDF2F7', borderRadius: 8, padding: '32px', background: '#fff', position: 'relative' }}>

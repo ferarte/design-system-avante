@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react'
 import { colors } from '../tokens/colors'
+import { useViewport, pagePad } from './_utils/useViewport'
 
 function Swatch({ name, value, textColor = '#282E3F' }: { name: string; value: string; textColor?: string }) {
   return (
@@ -37,7 +38,7 @@ function StatusGroup({ title, palette }: { title: string; palette: Record<string
   return (
     <div style={{ marginBottom: '1rem' }}>
       <h4 style={{ fontFamily: 'NHaasGroteskDS, sans-serif', fontWeight: 500, fontSize: '0.75rem', marginBottom: '0.5rem', color: '#95A7B5', textTransform: 'uppercase', letterSpacing: '0.08em' }}>{title}</h4>
-      <div style={{ display: 'flex', gap: '0.75rem' }}>
+      <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
         {Object.entries(palette).map(([key, value]) => (
           <Swatch key={key} name={key} value={value} />
         ))}
@@ -47,9 +48,10 @@ function StatusGroup({ title, palette }: { title: string; palette: Record<string
 }
 
 function ColorPalette() {
+  const v = useViewport()
   return (
-    <div style={{ padding: '2rem', fontFamily: 'NHaasGroteskDS, sans-serif', background: '#EDF2F7', minHeight: '100vh' }}>
-      <div style={{ background: '#FFFFFF', borderRadius: '8px', padding: '2rem', marginBottom: '1.5rem' }}>
+    <div style={{ padding: pagePad(v), fontFamily: 'NHaasGroteskDS, sans-serif', background: '#EDF2F7', minHeight: '100vh' }}>
+      <div style={{ background: '#FFFFFF', borderRadius: '8px', padding: v.isMobile ? '20px' : '2rem', marginBottom: '1.5rem' }}>
         <h1 style={{ fontWeight: 700, fontSize: '1.25rem', marginBottom: '0.25rem', color: '#282E3F' }}>Paleta de Cores</h1>
         <p style={{ fontWeight: 500, fontSize: '0.75rem', color: '#95A7B5', marginBottom: '2rem' }}>
           Extraída diretamente do Figma — Avante Web UI/UX v2
@@ -58,7 +60,7 @@ function ColorPalette() {
         <PaletteGroup title="Neutral" palette={colors.neutral} />
       </div>
 
-      <div style={{ background: '#FFFFFF', borderRadius: '8px', padding: '2rem' }}>
+      <div style={{ background: '#FFFFFF', borderRadius: '8px', padding: v.isMobile ? '20px' : '2rem' }}>
         <h2 style={{ fontWeight: 600, fontSize: '0.875rem', marginBottom: '1.5rem', color: '#282E3F' }}>Cores Semânticas (Status)</h2>
         <StatusGroup title="Success — Aprovado" palette={colors.success} />
         <StatusGroup title="Warning — Pendente" palette={colors.warning} />

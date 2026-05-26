@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react'
 import { useState } from 'react'
 import { Toast } from '../../components/Toast'
 import { Logo } from '../../components/Logo'
+import { useViewport } from '../_utils/useViewport'
 
 const meta: Meta = {
   title: 'Páginas/Login',
@@ -152,6 +153,7 @@ function RightPanel() {
 
 // ─── Main login screen ────────────────────────────────────────────────────────
 function LoginScreen() {
+  const v = useViewport()
   const [email, setEmail]       = useState('')
   const [password, setPassword] = useState('')
   const [showPwd, setShowPwd]   = useState(false)
@@ -335,7 +337,7 @@ function LoginScreen() {
       </div>
 
       {/* ── Right panel (blue, decorative) ──────────────────────────────── */}
-      <RightPanel />
+      {!v.isMobile && <RightPanel />}
 
       <Toast
         open={toastOpen}

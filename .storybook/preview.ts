@@ -3,6 +3,11 @@ import '../src/index.css'
 
 const preview: Preview = {
   parameters: {
+    options: {
+      storySort: {
+        order: ['Início', 'Guia de Marca', 'Design Tokens', 'Páginas'],
+      },
+    },
     controls: {
       matchers: {
         color: /(background|color)$/i,

@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { Modal } from '../../components/Modal'
 import { Toast } from '../../components/Toast'
 import { Logo } from '../../components/Logo'
+import { useViewport } from '../_utils/useViewport'
 
 const meta: Meta = {
   title: 'Páginas/Listagem de Produtos',
@@ -220,7 +221,7 @@ function FilterAccordion({ onConsultar }: { onConsultar: () => void }) {
 
       {open && (
         <>
-          <div style={{ padding: '16px', display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px 16px' }}>
+          <div style={{ padding: '16px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '12px 16px' }}>
             <div>
               <label style={labelStyle}>Seção</label>
               <select style={selectStyle} value={secao} onChange={e => setSecao(e.target.value)}>
@@ -338,6 +339,7 @@ function FilterAccordion({ onConsultar }: { onConsultar: () => void }) {
 
 // ─── Main screen ─────────────────────────────────────────────────────────────
 function ProductListScreen() {
+  const v = useViewport()
   const [products, setProducts] = useState<Product[]>(PRODUCTS)
   const [deleteTarget, setDeleteTarget] = useState<Product | null>(null)
   const [toastMsg, setToastMsg] = useState<string | null>(null)
@@ -383,7 +385,7 @@ function ProductListScreen() {
         height: 56,
         display: 'flex',
         alignItems: 'center',
-        padding: '0 24px',
+        padding: v.isMobile ? '0 12px' : '0 24px',
         justifyContent: 'space-between',
         position: 'sticky',
         top: 0,
@@ -397,14 +399,16 @@ function ProductListScreen() {
             background: C.azul, display: 'flex', alignItems: 'center', justifyContent: 'center',
             fontFamily: FONT, fontSize: 11, fontWeight: 700, color: C.white,
           }}>AE</div>
-          <span style={{ fontFamily: FONT, fontSize: 12, fontWeight: 500, color: C.dark }}>
-            AVANTE EMPRESAS LTDA
-          </span>
+          {!v.isSmallMobile && (
+            <span style={{ fontFamily: FONT, fontSize: 12, fontWeight: 500, color: C.dark, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: v.isMobile ? 140 : 'none' }}>
+              AVANTE EMPRESAS LTDA
+            </span>
+          )}
         </div>
       </header>
 
       {/* ── Main content ───────────────────────────────────────────────────── */}
-      <main style={{ padding: '24px 32px', maxWidth: 1300, margin: '0 auto' }}>
+      <main style={{ padding: v.isMobile ? '16px 12px' : '24px 32px', maxWidth: 1300, margin: '0 auto' }}>
 
         {/* Page header — cabecario-v2-01 */}
         <div style={{

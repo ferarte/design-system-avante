@@ -9,6 +9,7 @@ import { Modal } from '../../components/Modal'
 import { Toast } from '../../components/Toast'
 import { Badge } from '../../components/Badge'
 import { Logo } from '../../components/Logo'
+import { useViewport } from '../_utils/useViewport'
 
 const meta: Meta = {
   title: 'Páginas/Cadastro de Produto',
@@ -25,6 +26,8 @@ const ChevronIcon = () => (
 )
 
 function ProductFormScreen() {
+  const v = useViewport()
+  const twoCol = v.isMobile ? '1fr' : '1fr 1fr'
   const [nome, setNome] = useState('')
   const [sku, setSku] = useState('')
   const [preco, setPreco] = useState('')
@@ -60,7 +63,7 @@ function ProductFormScreen() {
 
   const infoTab = (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: 16 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: v.isMobile ? '1fr' : '1fr auto', gap: 16 }}>
         <Input
           label="Nome do produto"
           placeholder="Ex: Camiseta Básica Algodão"
@@ -103,7 +106,7 @@ function ProductFormScreen() {
         />
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: twoCol, gap: 16 }}>
         <Select
           label="Categoria"
           placeholder="Selecione uma categoria"
@@ -143,7 +146,7 @@ function ProductFormScreen() {
 
   const precoTab = (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: twoCol, gap: 16 }}>
         <Input
           label="Preço de venda (R$)"
           placeholder="0,00"
@@ -202,7 +205,7 @@ function ProductFormScreen() {
       />
 
       {trackStock && (
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: twoCol, gap: 16 }}>
           <Input
             label="Quantidade em estoque"
             type="number"
@@ -250,7 +253,7 @@ function ProductFormScreen() {
       <header style={{
         background: 'var(--color-neutral-0)',
         borderBottom: '1px solid var(--color-neutral-100)',
-        padding: '0 32px',
+        padding: v.isMobile ? '0 12px' : '0 32px',
         height: 56,
         display: 'flex',
         alignItems: 'center',
@@ -283,7 +286,7 @@ function ProductFormScreen() {
         </div>
       </header>
 
-      <main style={{ padding: '32px', maxWidth: 860, margin: '0 auto' }}>
+      <main style={{ padding: v.isMobile ? '16px 12px' : '32px', maxWidth: 860, margin: '0 auto' }}>
         {/* Breadcrumb */}
         <nav style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 24 }}>
           {['Painel', 'Produtos', 'Novo Produto'].map((item, i, arr) => (
@@ -337,6 +340,7 @@ function ProductFormScreen() {
         {/* Footer actions */}
         <div style={{
           display: 'flex',
+          flexDirection: v.isMobile ? 'column-reverse' : 'row',
           justifyContent: 'flex-end',
           gap: 10,
           marginTop: 24,

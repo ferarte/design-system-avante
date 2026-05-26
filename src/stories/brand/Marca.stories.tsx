@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react'
 import { Logo } from '../../components/Logo'
+import { useViewport, cols, pagePad } from '../_utils/useViewport'
 
 const meta: Meta = {
   title: 'Guia de Marca/Logo',
@@ -87,12 +88,13 @@ function WrongCard({ label, children }: { label: string; children: React.ReactNo
 /* ─── Story principal ──────────────────────────────────────────── */
 
 function BrandLogoPage() {
+  const v = useViewport()
   return (
-    <div style={{ padding: '48px 64px', maxWidth: 960, margin: '0 auto', fontFamily: 'var(--font-display)' }}>
+    <div style={{ padding: pagePad(v), maxWidth: 960, margin: '0 auto', fontFamily: 'var(--font-display)' }}>
       {/* Header */}
-      <div style={{ marginBottom: 64 }}>
-        <Logo type="horizontal" variant="blue" height={40} style={{ marginBottom: 24 }} />
-        <h1 style={{ fontSize: 36, fontWeight: 700, color: '#282E3F', lineHeight: 1.15, margin: '0 0 12px' }}>
+      <div style={{ marginBottom: v.isMobile ? 40 : 64 }}>
+        <Logo type="horizontal" variant="blue" height={v.isMobile ? 28 : 40} style={{ marginBottom: 24 }} />
+        <h1 style={{ fontSize: v.isSmallMobile ? 24 : v.isMobile ? 28 : 36, fontWeight: 700, color: '#282E3F', lineHeight: 1.15, margin: '0 0 12px' }}>
           Guia de Marca
         </h1>
         <p style={{ fontFamily: 'var(--font-text)', fontSize: 16, color: '#95A7B5', maxWidth: 540, lineHeight: 1.6 }}>
@@ -104,13 +106,13 @@ function BrandLogoPage() {
       {/* Promessa */}
       <Section title="Promessa" subtitle="Nossa declaração de posicionamento">
         <div style={{
-          background: '#1D50DC', borderRadius: 12, padding: '48px 56px',
+          background: '#1D50DC', borderRadius: 12, padding: v.isMobile ? '32px 24px' : '48px 56px',
           display: 'flex', flexDirection: 'column', gap: 12,
         }}>
-          <p style={{ fontFamily: 'var(--font-display)', fontSize: 32, fontWeight: 700, color: '#fff', lineHeight: 1.2, margin: 0 }}>
+          <p style={{ fontFamily: 'var(--font-display)', fontSize: v.isSmallMobile ? 22 : v.isMobile ? 26 : 32, fontWeight: 700, color: '#fff', lineHeight: 1.2, margin: 0 }}>
             Fácil de usar.
           </p>
-          <p style={{ fontFamily: 'var(--font-display)', fontSize: 32, fontWeight: 700, color: 'rgba(255,255,255,0.6)', lineHeight: 1.2, margin: 0 }}>
+          <p style={{ fontFamily: 'var(--font-display)', fontSize: v.isSmallMobile ? 22 : v.isMobile ? 26 : 32, fontWeight: 700, color: 'rgba(255,255,255,0.6)', lineHeight: 1.2, margin: 0 }}>
             Ótimo pra vender.
           </p>
           <p style={{ fontFamily: 'var(--font-text)', fontSize: 15, color: 'rgba(255,255,255,0.75)', marginTop: 16, maxWidth: 440, lineHeight: 1.6 }}>
@@ -122,7 +124,7 @@ function BrandLogoPage() {
 
       {/* Wordmark */}
       <Section title="Logo — Wordmark" subtitle="Ativo principal da marca. Use sempre que possível.">
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 16, marginBottom: 16 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: cols(v, 3), gap: 16, marginBottom: 16 }}>
           <div>
             <Card border>
               <Logo type="horizontal" variant="blue" height={36} />
@@ -146,7 +148,7 @@ function BrandLogoPage() {
 
       {/* Símbolo completo */}
       <Section title="Símbolo completo" subtitle="Versão compacta da marca nominativa. Legível na maioria dos tamanhos.">
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr 1fr', gap: 16, marginBottom: 16 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: cols(v, 4, { mobile: 2, smallMobile: 2 }), gap: 16, marginBottom: 16 }}>
           <div>
             <Card border>
               <Logo type="symbol" variant="blue" height={72} />
@@ -187,7 +189,7 @@ function BrandLogoPage() {
 
       {/* Marca isolada */}
       <Section title="Marca isolada" subtitle="As três barras — use apenas quando o símbolo completo não couber.">
-        <div style={{ display: 'flex', gap: 16, marginBottom: 16 }}>
+        <div style={{ display: 'flex', gap: 16, marginBottom: 16, flexWrap: 'wrap' }}>
           {[
             { bg: '#fff', v: 'blue', border: true },
             { bg: '#EDF2F7', v: 'dark', border: false },
@@ -205,7 +207,7 @@ function BrandLogoPage() {
 
       {/* Clearspace */}
       <Section title="Espaço livre (Clearspace)" subtitle="Nunca deixe outros elementos invadirem a zona de proteção do logo.">
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 32 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: cols(v, 2), gap: 32 }}>
           <div>
             <div style={{ position: 'relative', border: '1.5px dashed #95A7B5', borderRadius: 8, padding: 32, display: 'inline-flex' }}>
               {/* Setas de clearspace */}
@@ -241,7 +243,7 @@ function BrandLogoPage() {
 
       {/* Usos incorretos */}
       <Section title="Usos incorretos" subtitle="Evite sempre estas situações para preservar a integridade da marca.">
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 20 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: cols(v, 3, { mobile: 2, smallMobile: 1 }), gap: 20 }}>
           <WrongCard label="Não deformar ou esticar">
             <Logo type="horizontal" variant="blue" height={24} style={{ transform: 'scaleX(1.4)' }} />
           </WrongCard>
@@ -273,7 +275,7 @@ function BrandLogoPage() {
 
       {/* Contextos de uso */}
       <Section title="Contextos de uso" subtitle="Exemplos recomendados de aplicação.">
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: cols(v, 3, { mobile: 1, smallMobile: 1 }), gap: 16 }}>
           {/* Favicon */}
           <div>
             <div style={{ background: '#fff', border: '1.5px solid #EDF2F7', borderRadius: 8, padding: '28px 24px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 20 }}>

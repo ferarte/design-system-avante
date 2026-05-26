@@ -1,0 +1,13 @@
+node_modules
+dist
+storybook-static
+build-storybook.log
+output
+
+# Env files (contêm tokens — nunca commitar)
+.env
+.env.local
+.env.*.local
+
+# macOS
+.DS_Store
